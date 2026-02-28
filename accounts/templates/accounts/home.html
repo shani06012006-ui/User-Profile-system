@@ -1,0 +1,43 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Home - AuthSystem{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <h1 class="display-4 mb-4">Welcome to Django Auth System</h1>
+        <p class="lead mb-4">A complete authentication system with user profiles</p>
+        
+        {% if user.is_authenticated %}
+            <div class="card">
+                <div class="card-body">
+                    <h3>Hello, {{ user.username }}!</h3>
+                    <p class="mb-3">You are logged in.</p>
+                    <a href="{% url 'profile' %}" class="btn btn-primary">Go to Profile</a>
+                </div>
+            </div>
+        {% else %}
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">New User?</h5>
+                            <p class="card-text">Create an account to get started</p>
+                            <a href="{% url 'register' %}" class="btn btn-primary">Register</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Existing User?</h5>
+                            <p class="card-text">Login to your account</p>
+                            <a href="{% url 'login' %}" class="btn btn-success">Login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

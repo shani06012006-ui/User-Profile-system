@@ -1,0 +1,61 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.card {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: none;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    border-bottom: none;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px #764ba2;
+}
+
+.form-control:focus {
+    border-color: #bf74d1;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+
+.rounded-circle {
+    border: 3px solid #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.table th {
+    width: 30%;
+    background-color: #f8f9fa;
+}
+
+.alert {
+    border-radius: 0;
+    border: none;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    border-left-color: #28a745;
+}
+
+.alert-error {
+    border-left-color: #dc3545;
+}
+
+.btn {
+    border-radius: 0;
+    padding: 8px 20px;
+}
+
+.btn-primary {
+    background-color: #ab6464;
+    border-color: #ab6464;
+}
+
+.btn-primary:hover {
+    background-color: 0069d9;
+    border-color: #ab6464;
+}

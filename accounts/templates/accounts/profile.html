@@ -1,0 +1,323 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Profile - {{ user.username }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-header {
+        background: linear-gradient(135deg, #764ba2 0%, #764ba2 100%);
+        color: white;
+        padding: 60px 0 100px;
+        margin-bottom: -50px;
+    } 
+    
+    .profile-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        padding: 30px;
+        margin-top: -50px;
+    } 
+    
+    .profile-image-wrapper {
+        position: relative;
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 20px;
+    }
+    
+    .profile-image {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid white;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .profile-image-edit {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        background: #764ba2;
+        color: white;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .profile-name {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #333;
+    }
+    
+    .profile-email {
+        color: #666;
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+    
+    .profile-badge {
+        background: linear-gradient(135deg, #33083b 0%, #764ba2 100%);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 14px;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+    
+    .info-card {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #e0e0e0;
+        transition: all 0.3s;
+    } 
+    
+    .info-card:hover {
+        transform: translateY(-5px);
+        border-color: #081a69;
+    }
+   
+    .info-icon {
+        width: 30px;
+        height: 30px;
+        background: linear-gradient(135deg, #764ba2 0%, #764ba2 100%);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 10px;
+    } 
+     
+    .info-value {
+        font-size: 16px;
+        color: #333;
+        font-weight: 500;
+    } 
+    
+    .info-value.not-provided {
+        color: #999;
+        font-style: italic;
+    }
+    
+    .stat-card {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        border: 1px solid #e0e0e0;
+        transition: all 0.3s;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        border-color: #081a69;
+    }   
+    .stat-number {
+        font-size: 32px;
+        font-weight: 700;
+        color: #7a0e51;
+        margin-bottom: 5px;
+    }
+    .action-btn {
+        padding: 12px 30px;
+        border-radius: 10px;
+        font-weight: 500;
+        transition: all 0.3s;
+        margin: 0 5px;
+    }
+    
+    .action-btn-primary {
+        background: linear-gradient(135deg, #764ba2 0%, #764ba2 100%);
+        color: white;
+        border: none;
+    }
+    
+    .action-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+    
+    .action-btn-outline {
+        background: transparent;
+        color: #071965;
+        border: 2px solid #667eea;
+    }
+    
+    .action-btn-outline:hover {
+        background: #764ba2;
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-header">
+    <div class="container text-center">
+        <h1 class="display-4 mb-3">My Profile</h1>
+        <p class="lead">Welcome back, {{ user.username }}!</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="profile-card">
+        <div class="row">
+            <div class="col-lg-4 text-center">
+                <div class="profile-image-wrapper">
+                    <img src="{{ user.profile.image.url }}" alt="Profile Picture" class="profile-image">
+                    <a href="{% url 'edit_profile' %}" class="profile-image-edit">
+                        <i class="fas fa-camera"></i>
+                    </a>
+                </div>
+                
+                <h2 class="profile-name">{{ user.get_full_name|default:user.username }}</h2>
+                <p class="profile-email">{{ user.email }}</p>
+                
+                <div class="profile-badge">
+                    <i class="fas fa-check-circle me-1"></i> Active Member
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-6">
+                        <div class="stat-card">
+                            <div class="stat-number">390</div>
+                            <div class="stat-label">Posts</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-card">
+                            <div class="stat-number">5m</div>
+                            <div class="stat-label">Followers</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-8">
+                <h3 class="mb-4">Profile Information</h3>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-card d-flex align-items-center">
+                            <div class="info-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <div class="info-label">Username</div>
+                                <div class="info-value">{{ user.username }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="info-card d-flex align-items-center">
+                            <div class="info-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <div>
+                                <div class="info-label">Full Name</div>
+                                <div class="info-value {% if not user.get_full_name %}not-provided{% endif %}">
+                                    {{ user.get_full_name|default:"Not provided" }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="info-card d-flex align-items-center">
+                            <div class="info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="info-label">Email</div>
+                                <div class="info-value">{{ user.email }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="info-card d-flex align-items-center">
+                            <div class="info-icon">
+                                <i class="fas fa-align-left"></i>
+                            </div>
+                            <div>
+                                <div class="info-label">Bio</div>
+                                <div class="info-value {% if not user.profile.bio %}not-provided{% endif %}">
+                                    {{ user.profile.bio|default:"No bio provided" }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="info-card d-flex align-items-center">
+                            <div class="info-icon">
+                                <i class="fas fa-birthday-cake"></i>
+                            </div>
+                            <div>
+                                <div class="info-label">Birth Date</div>
+                                <div class="info-value {% if not user.profile.birth_date %}not-provided{% endif %}">
+                                    {{ user.profile.birth_date|date:"F j, Y"|default:"Not provided" }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+               
+                    <div class="col-md-6">
+                        <div class="info-card d-flex align-items-center">
+                            <div class="info-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <div class="info-label">Last Login</div>
+                                <div class="info-value">{{ user.last_login|date:"F j, Y"|default:"Never" }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            <div class="text-center mt-4">
+              <a href="{% url 'edit_profile' %}" class="btn action-btn action-btn-primary">
+            <i class="fas fa-edit me-2"></i>Edit Profile
+               </a>
+                <a href="{% url 'change_password' %}" class="btn action-btn action-btn-outline">
+            <i class="fas fa-key me-2"></i>Change Password
+                </a>
+               </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+<script>
+
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const statCards = document.querySelectorAll('.stat-card');
+        statCards.forEach((card, index) => {
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 100);
+        });
+    });
+</script>
+{% endblock %}
